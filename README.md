@@ -153,7 +153,7 @@ Honest about its limits: the critical-path algorithm is built for tree-structure
 
 ### 🤖 [AgentGrid](https://github.com/kritibehl/agentgrid) — making AI agent failure modes observable
 
-**Gated a release to `HOLD` instead of shipping it — because averaging hides exactly the failure you need to see.**
+**On a deterministic 14-case adversarial benchmark, an ungated baseline let `13` injected failures through; AgentGrid contained all `13`.**
 
 <details>
 <summary>How it works ↓</summary>
@@ -161,7 +161,7 @@ Honest about its limits: the critical-path algorithm is built for tree-structure
 
 Production GenAI systems fail quietly: retrieval misses the right doc, a tool call returns a stale result, an answer generates without grounding — and one aggregate pass-rate number hides all of it.
 
-AgentGrid instruments every stage (triage → retrieval → tool execution → generation → eval gate → optional human review) with per-stage metrics, and gates releases on retrieval hit rate, tool success rate, p95 latency, and drift. Current state: 80% retrieval hit rate, 80% tool success rate, 880ms p95 — held, not shipped, with the hold reason surfaced explicitly.
+AgentGrid instruments every stage (triage → retrieval → tool execution → generation → eval gate → optional human review) with per-stage metrics, and gates releases on retrieval hit rate, tool success rate, p95 latency, and drift. On a deterministic 14-case adversarial benchmark (13 injected failures plus a healthy control), an ungated baseline let all 13 failures through and AgentGrid contained all 13; the gate and corpus were built together, and latency and cost in that report are modeled, not measured on live providers. An earlier 5-request demo run gave 80% retrieval hit rate, 80% tool success rate and 880 ms p95, and a `HOLD` release decision.
 
 </details>
 
